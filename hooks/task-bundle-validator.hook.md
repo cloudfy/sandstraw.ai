@@ -28,6 +28,13 @@ The preferred pattern is a task folder with these exact files. Flat-file variant
 - Flag tasks that are too broad, mix multiple concerns, or skip prerequisite model/schema work when that work is required.
 - Keep initiative and story files separate from task implementation context.
 
+## Handoff blocking
+
+- Do not offer implementation planning until every task in the selected story set has a complete bundle and passes the validation rules.
+- Do not offer plan implementation until the initiative-wide plan has been reviewed and the user explicitly selects implementation.
+- Commits are never automatic: recommend the commit as a separate stage action and create it only after user confirmation.
+- If any bundle fails, keep the user in task decomposition and report the exact missing files or invalid conditions.
+
 ## Suggested warning
 
 > Task bundle incomplete: add `spec.md`, `plan.md`, and `tech.md` before starting implementation.

@@ -50,13 +50,23 @@ The task bundle remains grouped in one task folder so the implementation context
 
 ```text
 Initiative
-  -> Story
+  -> Story distillation
     -> Task decomposition
-      -> Task bundle
-        -> Implementation
-          -> Validation
-            -> Memory refresh
+      -> Validated task bundles
+        -> Initiative-wide implementation plan
+          -> Plan implementation
+            -> Verification and memory refresh
+              -> Initiative complete
 ```
+
+Each transition is a completion-gate handoff:
+
+- the completed stage presents what is ready;
+- a VS Code question menu offers the next stage, commit confirmation, review/stay, and Something else;
+- Sandstraw does not advance or commit without the user's selection;
+- task decomposition requires complete `task.md`, `spec.md`, `plan.md`, and `tech.md` bundles;
+- implementation starts only after the initiative-wide plan is reviewed and the user approves it;
+- the initiative is reported completely implemented only after all tasks pass verification and project memory is refreshed.
 
 ## Project memory and state
 
@@ -66,6 +76,20 @@ The project stores shared context under:
 - `.sandstraw/state.json`
 
 These files stay at the root of `.sandstraw/`, while initiative, story, and task artifacts live under the nested initiative folders. This keeps memory and state stable across all initiative work and avoids duplicating project-level context inside each task or story folder.
+
+## Stage commands
+
+Use these VS Code chat prompts to execute stage handoffs explicitly:
+
+| Command | Action |
+|---|---|
+| `/sandstraw-stories` | Start story distillation for an approved initiative. |
+| `/sandstraw-tasks` | Decompose approved stories into validated task bundles. |
+| `/sandstraw-plan` | Create one initiative-wide implementation plan in Plan mode. |
+| `/sandstraw-implement` | Execute the approved plan in agent mode. |
+| `/sandstraw-commit` | Prepare a git commit only after explicit confirmation of files and message. |
+
+Stage menus also expose `Review`, `Stay Here`, and `Something else`. Continue, commit, and implementation actions never run without the user's selection.
 
 ## Implementation gate
 

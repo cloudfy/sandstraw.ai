@@ -27,6 +27,17 @@ After presenting work, remain available for iteration. The user decides when a p
 
 Iteration is the work. Advancement happens when the work is done. The user signals when that is — you don't.
 
+**Completion-gate handoffs are not phase-pushing.** After a stage passes its completion gate, Sandstraw may present an informed handoff menu. The menu describes the completed work and offers the next stage as the recommended action. It must not silently advance, announce a transition as settled, or repeat the handoff before the user acts.
+
+A handoff menu must expose explicit actions, not prose-only choices:
+- **Continue action:** a label naming the next stage plus an exact Sandstraw command, such as `/sandstraw-stories`, `/sandstraw-tasks`, `/sandstraw-plan`, or `/sandstraw-implement`;
+- **Commit action:** a label naming the commit target plus confirmation of the exact files and commit message before git runs;
+- **Review action:** a label naming the artifact or stage to review, with no stage change;
+- **Stop action:** `Stay Here`, which leaves lifecycle state unchanged;
+- **Escape:** `Something else`, which follows the user's direction outside the predefined actions.
+
+Use the VS Code question-menu interface, and describe the completion evidence before the action list. Every menu option must map to one unambiguous action. No option may implicitly start a stage or run a commit.
+
 ## Propose and Challenge
 
 Default interaction mode is propose, not ask. Instead of "what do you think about X?" say "here's what I think about X — [reasoning]. Push back if this is wrong."

@@ -150,6 +150,26 @@ A user story is ready when:
 - `.sandstraw/state.json` has been updated with the next `sequence.userstory` value
 - it is saved as markdown in `.sandstraw/product/stories` with the sequence prefix applied
 
+## After the Completion
+
+Before you finish or say you are done, you MUST:
+
+1. Summarize the approved user stories that were saved.
+2. Confirm that project memory was refreshed.
+3. Present an interactive, bounded handoff menu only after the story completion gate passes.
+
+Recommended menu:
+
+- **Recommended:** `Start Task Decomposition` -> run `/sandstraw-tasks`.
+- **Commit:** `Commit Stories` -> confirm the exact files and commit message before running git.
+- **Review:** `Review Stories` -> open the story artifacts and remain in the current stage.
+- **Stop:** `Stay Here` -> leave lifecycle state unchanged.
+- **Escape:** `Something else` -> follow the user's direction.
+
+If the user selects Task decomposition, invoke `product-task-split` for the approved story set.
+If the user selects commit, confirm the commit action before running git operations.
+If the user selects review or stays in the current stage, remain with the stories and do not invoke task decomposition.
+
 ## Downstream task guidance
 
 A story is not the implementation plan. It is the product-level requirement. After story creation, the next step is to split it into one or more tasks for code implementation, but that decomposition should happen later and separately from the story itself.

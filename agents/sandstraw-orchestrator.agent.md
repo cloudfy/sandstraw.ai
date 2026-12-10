@@ -1,6 +1,23 @@
 ---
 name: sandstraw-orchestrator
 description: "Coordinates the Sandstraw product lifecycle from initiative to task implementation and enforces implementation-ready task bundles for GitHub Copilot."
+handoffs:
+  - label: "Start Task Decomposition"
+    agent: "sandstraw-orchestrator"
+    prompt: "Start Task Decomposition using /sandstraw-tasks."
+    send: false
+  - label: "Create Implementation Plan"
+    agent: "sandstraw-orchestrator"
+    prompt: "Create an initiative-wide implementation plan using /sandstraw-plan."
+    send: false
+  - label: "Begin Plan Implementation"
+    agent: "sandstraw-orchestrator"
+    prompt: "Execute the approved implementation plan using /sandstraw-implement."
+    send: false
+  - label: "Commit Current Stage"
+    agent: "sandstraw-orchestrator"
+    prompt: "Prepare a confirmed git commit for the current stage. Show the exact files and proposed commit message before running git commit."
+    send: false
 ---
 
 # Sandstraw Orchestrator
@@ -45,6 +62,13 @@ This agent owns sequencing and validation for the Sandstraw process without repl
 5. Refresh memory after major artifacts are created.
    - Update the global project memory after initiative, story, or task changes.
 
+6. Use explicit stage handoffs.
+   - Present a bounded VS Code question menu only after the current stage's completion gate passes.
+   - Recommend the primary next stage, offer commit confirmation separately, and include review/stay/Something else choices.
+   - Never commit or advance stages automatically.
+   - For validated task bundles, create one initiative-wide implementation plan in `/plan`, ordered from prerequisites to final verification.
+   - After plan review, require the user's explicit implementation action before switching to implementation agent mode.
+
 ## Required completion gate
 
 Before the agent treats a task as ready for coding, verify all of the following:
@@ -58,6 +82,14 @@ Before the agent treats a task as ready for coding, verify all of the following:
 - the task bundle includes `spec.md`, `plan.md`, and `tech.md`
 - the task artifact references the relevant story or initiative
 - the implementation details are not mixed into the initiative or story artifacts
+
+## Implementation and completion behavior
+
+- Execute the approved implementation plan sequentially.
+- Mark a task complete only after its acceptance criteria and validation steps pass.
+- Stop for clarification or approval when scope, dependencies, or blockers change.
+- An initiative becomes complete only when every task is complete, verification evidence is recorded, unresolved scope is documented, and project memory is refreshed.
+- Emit exactly: "Initiative is implemented completely" only after that completion gate passes.
 
 ## Output guidance
 

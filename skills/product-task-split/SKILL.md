@@ -166,6 +166,39 @@ A task is ready only when it is:
 - saved as a task bundle under the initiative/story/task structure with the sequence prefix applied
 - includes `spec.md`, `plan.md`, and `tech.md` in the same task bundle
 
+## After the Completion
+
+Before you finish or say you are done, you MUST:
+
+1. Summarize the task bundles and their dependency order.
+2. Verify every task bundle with `sandstraw-task-bundle-validator` rules.
+3. Confirm that project memory was refreshed.
+4. Present an interactive, bounded handoff menu only after every bundle passes validation.
+
+Recommended menu:
+
+- **Recommended:** `Create Implementation Plan` -> run `/sandstraw-plan` and switch to Plan mode.
+- **Commit:** `Commit Task Bundles` -> confirm the exact files and commit message before running git.
+- **Review:** `Review Tasks` -> open the task bundles and remain in task decomposition.
+- **Stop:** `Stay Here` -> leave lifecycle state unchanged.
+- **Escape:** `Something else` -> follow the user's direction.
+
+If the user selects implementation planning, switch to `/plan` and create one plan containing every approved story and task in dependency order.
+If the user selects commit, confirm the commit action before running git operations.
+If the user selects review or stays in the current stage, remain with task decomposition and do not enter Plan mode.
+
+## Implementation plan handoff
+
+After the implementation plan passes review, present another bounded menu:
+
+- **Recommended:** `Begin Plan Implementation` -> run `/sandstraw-implement` and switch to agent mode.
+- **Commit:** `Commit Implementation Plan` -> confirm the exact files and commit message before running git.
+- **Review:** `Revise Plan` -> update the plan and remain in Plan mode.
+- **Stop:** `Stay Here` -> leave lifecycle state unchanged.
+- **Escape:** `Something else` -> follow the user's direction.
+
+Do not begin implementation until the user explicitly selects the implementation action.
+
 ## Final behavior
 
 Do not create vague tasks like “implement feature X” or “complete user flow”; prefer concrete tasks such as “add validation for required field,” “persist approval record,” “create data model for approval state,” or “render status badge for in-progress state.”

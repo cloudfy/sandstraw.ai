@@ -147,16 +147,21 @@ After saving the initiative, refresh the global project memory with the new init
 
 Before you finish or say you are done, you MUST:
 
-1. Summarize what was done.
-2. Ask the user to continue with Story Distillation and User Story generation.
+1. Summarize the initiative artifact that was saved.
+2. Confirm that project memory was refreshed.
+3. Present an interactive, bounded handoff menu only after the initiative completion gate passes.
 
-Example format:
+Recommended menu:
 
----
-**Next steps**
+- **Recommended:** `Start Story Distillation` -> run `/sandstraw-stories`.
+- **Commit:** `Commit Initiative` -> confirm the exact files and commit message before running git.
+- **Review:** `Review Initiative` -> open the initiative artifact and remain in the current stage.
+- **Stop:** `Stay Here` -> leave lifecycle state unchanged.
+- **Escape:** `Something else` -> follow the user's direction.
 
-[Y] Start Story Distillation and User Story generation.
-[N] Not now.
+If the user selects Story Distillation, invoke `product-userstory-reader` and `product-userstory-write`.
+If the user selects commit, confirm the commit action before running git operations.
+If the user selects review or stays in the current stage, remain with the initiative and do not invoke downstream skills.
  
 ## Final behavior
 
