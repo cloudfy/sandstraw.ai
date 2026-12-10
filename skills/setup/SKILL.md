@@ -14,12 +14,15 @@ Ask one at a time:
 1. "What's the project name?"
 2. "What are you building? (one sentence)"
 
-Then run:
-```bash
-mkdir -p .sandstraw/product/initiatives \
-         .sandstraw/state/archive \
-         .sandstraw/plans
-cat > .sandstraw/state.json <<'JSON'
+Then create the required directories using file tools:
+
+- `.sandstraw/product/initiatives/`
+- `.sandstraw/state/archive/`
+- `.sandstraw/plans/`
+
+Create `.sandstraw/state.json` as structured JSON:
+
+```json
 {
   "sequence": {
     "task": 0,
@@ -47,9 +50,11 @@ cat > .sandstraw/state.json <<'JSON'
     "version": 1
   }
 }
-JSON
+```
 
-cat > .sandstraw/project-memory.md <<'MD'
+Create `.sandstraw/project-memory.md` with this initial structure:
+
+```markdown
 # Sandstraw Project Memory
 
 This is the global, distilled memory for the project. It is maintained by the Sandstraw Memory skill and should be reviewed before new initiatives or stories are created.
@@ -83,8 +88,9 @@ This is the global, distilled memory for the project. It is maintained by the Sa
 
 ## 10. Memory Refresh Notes
 - Last refresh: not yet recorded
-MD
 ```
+
+Use file tools rather than terminal commands for every setup and state operation. Validate the JSON before saving it.
 
 This `state.json` file is the source of truth for all sequence numbers. Every initiative, user story, and task must increment the relevant counter and save the artifact under `.sandstraw` with its sequence prefix. The project memory file in `.sandstraw/project-memory.md` is the living summary of the business domain, requirements, and technical context.
 

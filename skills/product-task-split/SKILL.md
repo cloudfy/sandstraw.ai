@@ -60,7 +60,7 @@ If a task requires another task to exist first, state that clearly in the task m
 
 ## Output format
 
-Before saving a task, read `.sandstraw/state.json`, increment `sequence.task`, and persist the updated state. Then write each task as its own task bundle under the canonical initiative/story/task structure, for example:
+Before saving a task, read `.sandstraw/state.json` with the file-reading tool, increment `sequence.task`, and persist the updated state with a structured JSON edit. Do not use shell commands or PowerShell expressions to read or modify state. Then write each task as its own task bundle under the canonical initiative/story/task structure, for example:
 
 ```text
 .sandstraw/product/initiatives/001-initiative-name/

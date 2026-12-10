@@ -78,6 +78,10 @@ If a future feature introduces a language-specific project with its own toolchai
 - Use PowerShell for automation and repository scripts; the repo explicitly prefers PowerShell over Python for scripting tasks.
 - Do not add Python files to this repo unless there is a very specific reason and the surrounding project already uses Python.
 - Treat the `.sandstraw` directory as the project’s source of truth for product workflow context, not as incidental metadata.
+- Use file read/write/edit tools for `.sandstraw` setup, state counters, initiatives, stories, task bundles, and project memory.
+- Do not use terminal or PowerShell commands for normal lifecycle artifact operations.
+- Use terminal tools only for explicit validation or an independently confirmed git mutation.
+- Never commit, push, create a remote branch, or open a PR automatically.
 - Keep the task bundle grouped in one task directory; do not split the implementation bundle across sibling folders unless a compatibility requirement forces it.
 - Respect foundation-before-consumer ordering when creating multiple tasks under one story.
 - If adding or editing workflow components, keep the plugin manifest (`plugin.json`) aligned with agent and hook registrations.

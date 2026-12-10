@@ -58,7 +58,7 @@ If the source story was created in a specific format, preserve that style unless
 
 ## Story format
 
-Before saving a user story, read `.sandstraw/state.json`, increment `sequence.userstory`, and persist the updated state. Then write the markdown file using the assigned sequence number and a clear slug, for example:
+Before saving a user story, read `.sandstraw/state.json` with the file-reading tool, increment `sequence.userstory`, and persist the updated state with a structured JSON edit. Do not use shell commands or PowerShell expressions to read or modify state. Then write the markdown file using the assigned sequence number and a clear slug, for example:
 
 ```text
 .sandstraw/product/stories/001-user-story-<short-name>.md

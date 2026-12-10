@@ -1,6 +1,7 @@
 ---
 name: sandstraw-change-monitor
 description: "Reviews repository drift and reports code changes that are not tied to a Sandstraw initiative, story, or task while preventing duplicate counting of Sandstraw-owned work."
+tools: [read, search]
 ---
 
 # Sandstraw Change Monitor Agent

@@ -1,7 +1,7 @@
 ---
 name: sandstraw-initiator
 description: "Isolated initiator for the Sandstraw product lifecycle. Supports the /initiative slash command."
-tools: Read, Grep, Glob, Write, Edit, Bash
+tools: [read, search, edit]
 handoffs:
   - label: "Start Story Distillation"
     agent: "sandstraw-orchestrator"

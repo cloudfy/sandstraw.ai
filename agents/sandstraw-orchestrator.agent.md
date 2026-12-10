@@ -1,6 +1,7 @@
 ---
 name: sandstraw-orchestrator
 description: "Coordinates the Sandstraw product lifecycle from initiative to task implementation and enforces implementation-ready task bundles for GitHub Copilot."
+tools: [read, search, edit]
 handoffs:
   - label: "Start Task Decomposition"
     agent: "sandstraw-orchestrator"

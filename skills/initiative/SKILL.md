@@ -87,7 +87,7 @@ The research summary should not replace the user interview. It should refine and
 
 ## Output constraints
 
-Before saving the initiative, read `.sandstraw/state.json`, increment `sequence.initiative`, and persist the updated state. Then write the markdown file using the assigned sequence number and a clear slug, for example:
+Before saving the initiative, read `.sandstraw/state.json` with the file-reading tool, increment `sequence.initiative`, and persist the updated state with a structured JSON edit. Do not use shell commands or PowerShell expressions to read or modify state. Then write the markdown file using the assigned sequence number and a clear slug, for example:
 
 ```text
 .sandstraw/product/initiatives/001-initiative-<short-name>.md
