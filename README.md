@@ -22,6 +22,37 @@ The system is intentionally layered so each artifact has a clear job and a stabl
    - Stored under `.sandstraw/product/initiatives/<initiative-slug>/<story-slug>/<task-slug>/`.
    - Purpose: provide the execution context GitHub Copilot needs to write code safely.
 
+## How to use Sandstraw.ai effectively
+To use Sandstraw, open a new or existing solution in `Visual Studio Code`. To begin the context knowledge of Sandstraw, start a prompt using `Agent mode` and type:
+
+```md
+/sandstraw setup Begin sandstraw collection of this code base. <short description of solution>
+```
+Once completed, Sandstraw has a reference point. You create new *initiatives* by doing a prompt in `Agent mode` like ths:
+
+```md
+/sandstraw initiative Start a new initiative for <explain the business problem, product statement, refactor need or similar in detail in natural language> and start building the initiative. Do not assume anything, ask for clarification. 
+```
+You can use product specifications example .md files as input as well.
+
+Once the initiative is written, Sandstraw will ask you to distil the initiative into user stories. One or more stories will be appended the initiative. You can review the user stories, change, alter or add to the user stories as needed. Once completed, Sandstraw will ask you to continue to derive the tasks associated to each user story.
+
+Each story will get one or more tasks with a spec, task and tech file of the given work order. Once completed, Sandstraw will ask to begin creating a plan to sequentially implement the tasks one by one.
+
+Because the initiative is broken down into tiny pieces, any model any code agent can with high precision implement the complex initiative.
+
+You will end up with a reference of:
+
+* Initiative
+  * User story (or multiple)
+    * Task (or multiple)
+      * Spec
+      * Task
+      * Tech
+      * Plan
+     
+This is the power of Sandstraw. It help product driven specifications to explode into pieces that combined is a complex setup.
+
 ## Task bundle requirement
 
 Each task is expected to have a small implementation bundle before it is treated as ready for coding. The preferred structure is:
